@@ -1,0 +1,42 @@
+{
+  "name": "stellarclient",
+  "version": "1.0.0",
+  "description": "A custom high-performance Minecraft launcher.",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/YourUsername/StellarClient.git"
+  },
+  "keywords": [
+    "minecraft",
+    "launcher",
+    "fabric",
+    "client"
+  ],
+  "author": "AdiGammerz",
+  "license": "ISC",
+  "dependencies": {
+    "adm-zip": "^0.5.17",
+    "axios": "^1.15.2",
+    "electron-updater": "^6.8.3",
+    "minecraft-launcher-core": "^3.18.2"
+  },
+  "devDependencies": {
+    "electron": "^29.4.6",
+    "electron-builder": "^24.13.3"
+  },
+  "build": {
+    "appId": "com.adi.stellarclient",
+    "publish": [
+      "github"
+    ],
+    "win": {
+      "target": "nsis",
+      "icon": "assets/icon.ico"
+    }
+  }
+}

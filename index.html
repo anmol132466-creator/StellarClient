@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>StellarClient</title>
+    <style>
+        /* --- 1. CORE LAYOUT --- */
+        body {
+            margin: 0;
+            padding: 0;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            background: #050505;
+            background-image: radial-gradient(circle at center, rgba(88, 101, 242, 0.1) 0%, transparent 80%);
+            color: white;
+            font-family: 'Segoe UI', sans-serif;
+            overflow: hidden;
+        }
+
+        .top-bar {
+            height: 32px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(0, 0, 0, 0.4);
+            z-index: 9999;
+        }
+
+        .drag-region {
+            flex: 1;
+            height: 100%;
+            -webkit-app-region: drag;
+        }
+
+        .window-controls {
+            display: flex;
+            -webkit-app-region: no-drag;
+        }
+
+        .win-btn {
+            width: 45px;
+            height: 32px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: 0.2s;
+            color: #888;
+            font-size: 16px;
+        }
+
+            .win-btn:hover {
+                background: rgba(88, 101, 242, 0.2);
+                color: #5865F2;
+            }
+
+            .win-btn.close:hover {
+                background: #ff4b4b;
+                color: white;
+            }
+
+        /* --- 2. APP CONTENT --- */
+        .app-content {
+            display: flex;
+            flex: 1;
+            overflow: hidden;
+        }
+
+        .sidebar {
+            width: 260px;
+            background: rgba(15, 15, 20, 0.85);
+            backdrop-filter: blur(12px);
+            border-right: 1px solid rgba(255, 255, 255, 0.05);
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .logo-area {
+            text-align: center;
+            margin-bottom: 30px;
+            -webkit-app-region: no-drag;
+        }
+
+            .logo-area img {
+                width: 80px;
+                filter: drop-shadow(0 0 10px #5865F2);
+                margin-bottom: 10px;
+            }
+
+        .logo-text {
+            font-size: 24px;
+            font-weight: 900;
+            letter-spacing: 2px;
+            background: linear-gradient(to right, #5865F2, #a033ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* --- 3. COMPONENTS --- */
+        input, select {
+            width: 100%;
+            padding: 12px;
+            background: rgba(0, 0, 0, 0.4);
+            border: 1px solid #333;
+            color: white;
+            border-radius: 8px;
+            outline: none;
+            transition: 0.3s;
+            box-sizing: border-box;
+        }
+
+            input:focus {
+                border-color: #5865F2;
+                box-shadow: 0 0 15px rgba(88, 101, 242, 0.3);
+            }
+
+        #accList {
+            flex: 1;
+            overflow-y: auto;
+            margin-top: 15px;
+        }
+
+        .acc-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 10px;
+            margin-bottom: 8px;
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 8px;
+            cursor: pointer;
+            border: 1px solid transparent;
+            transition: 0.3s;
+        }
+
+            .acc-item.active-acc {
+                background: rgba(88, 101, 242, 0.2) !important;
+                border-color: #5865F2 !important;
+                box-shadow: 0 0 15px rgba(88, 101, 242, 0.3);
+            }
+
+        .delete-btn {
+            color: rgba(255,255,255,0.2);
+            font-size: 18px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+            .delete-btn:hover {
+                color: #ff4b4b;
+            }
+
+        .main {
+            flex: 1;
+            padding: 30px;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        .search-container {
+            background: rgba(20, 20, 30, 0.7);
+            padding: 20px;
+            border-radius: 15px;
+            border: 1px solid rgba(88, 101, 242, 0.2);
+            margin-bottom: 25px;
+        }
+
+        .mod-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+            gap: 15px;
+            overflow-y: auto;
+            padding-bottom: 20px;
+        }
+
+        .mod-card {
+            background: rgba(22, 22, 30, 0.5);
+            padding: 15px;
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            text-align: center;
+            transition: 0.3s;
+        }
+
+        .discord-btn {
+            width: 100%;
+            padding: 10px;
+            background: rgba(88, 101, 242, 0.1);
+            color: #5865F2;
+            border: 1px solid rgba(88, 101, 242, 0.3);
+            border-radius: 8px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            font-size: 12px;
+            letter-spacing: 1px;
+        }
+
+            .discord-btn:hover {
+                background: #5865F2;
+                color: white;
+                box-shadow: 0 0 15px rgba(88, 101, 242, 0.5);
+            }
+
+        .mod-card:hover {
+            transform: translateY(-5px);
+            border-color: #5865F2;
+        }
+
+        .mod-card img {
+            width: 50px;
+            border-radius: 8px;
+            margin-bottom: 10px;
+        }
+
+        .mod-title {
+            font-size: 13px;
+            font-weight: 600;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            margin-bottom: 10px;
+        }
+
+        .card-btn {
+            width: 100%;
+            padding: 8px;
+            border-radius: 6px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .btn {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(45deg, #5865F2, #8522ff);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+            text-transform: uppercase;
+        }
+
+            .btn:hover {
+                transform: scale(1.02);
+                box-shadow: 0 0 20px rgba(88, 101, 242, 0.4);
+            }
+
+        .btn-mini {
+            background: transparent;
+            border: 1px solid rgba(255, 75, 75, 0.4);
+            color: #ff4b4b;
+            padding: 6px 12px;
+            border-radius: 4px;
+            font-size: 10px;
+            cursor: pointer;
+            transition: 0.2s;
+            font-weight: bold;
+        }
+
+            .btn-mini:hover {
+                background: rgba(88, 101, 242, 0.1);
+                box-shadow: 0 0 10px rgba(88, 101, 242, 0.2);
+            }
+
+        .status-bar {
+            height: 22px;
+            background: rgba(0,0,0,0.5);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 15px;
+            font-size: 10px;
+            border-top: 1px solid rgba(88, 101, 242, 0.1);
+            color: rgba(255,255,255,0.4);
+        }
+
+        /* --- 4. MODAL STYLES --- */
+        .modal-overlay {
+            position: fixed;
+            top: 32px;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(5px);
+            z-index: 5000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-content {
+            background: rgba(20, 20, 30, 0.95);
+            border: 1px solid rgba(88, 101, 242, 0.3);
+            border-radius: 12px;
+            width: 400px;
+            max-height: 70vh;
+            display: flex;
+            flex-direction: column;
+            padding: 20px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.8);
+        }
+
+        .selected-mods-list {
+            padding: 15px 0;
+            overflow-y: auto;
+            flex: 1;
+            min-height: 150px;
+        }
+
+        .sel-mod-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(255, 255, 255, 0.03);
+            padding: 10px 15px;
+            border-radius: 6px;
+            margin-bottom: 8px;
+            border: 1px solid transparent;
+        }
+
+            .sel-mod-item:hover {
+                background: rgba(255, 75, 75, 0.05);
+                border-color: rgba(255, 75, 75, 0.3);
+            }
+
+            .sel-mod-item span {
+                font-size: 13px;
+                font-weight: 600;
+                color: #ddd;
+            }
+
+        .remove-mod-btn {
+            background: rgba(255, 75, 75, 0.2);
+            color: #ff4b4b;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            padding: 4px 10px;
+            font-weight: bold;
+            font-size: 11px;
+            text-transform: uppercase;
+            transition: 0.2s;
+        }
+
+            .remove-mod-btn:hover {
+                background: #ff4b4b;
+                color: white;
+                box-shadow: 0 0 10px rgba(255, 75, 75, 0.4);
+            }
+
+        ::-webkit-scrollbar {
+            width: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #5865F2;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="top-bar">
+        <div class="drag-region"></div>
+        <div class="window-controls">
+            <div class="win-btn" onclick="ipcRenderer.send('min-app')">−</div>
+            <div class="win-btn close" onclick="ipcRenderer.send('close-app')">×</div>
+        </div>
+    </div>
+
+    <div class="app-content">
+        <div class="sidebar">
+            <div class="logo-area">
+                <img src="./assets/icon.ico" alt="Stellar Logo">
+                <div class="logo-text">STELLAR</div>
+            </div>
+            <input type="text" id="addAcc" placeholder="+ Add Offline Account">
+            <div id="accList"></div>
+            <div class="launch-area" style="margin-top: auto;">
+                <button class="discord-btn" onclick="window.openDiscord()">
+                    <svg width="16" height="16" viewBox="0 0 127.14 96.36" fill="currentColor">
+                        <path d="M107.7,8.07A105.15,105.15,0,0,0,81.47,0a72.06,72.06,0,0,0-3.36,6.83A97.68,97.68,0,0,0,49,6.83,72.37,72.37,0,0,0,45.64,0,105.89,105.89,0,0,0,19.39,8.09C2.79,32.65-1.71,56.6.54,80.21h0A105.73,105.73,0,0,0,32.71,96.36,77.7,77.7,0,0,0,39.6,85.25a68.42,68.42,0,0,1-10.85-5.18c.91-.66,1.8-1.34,2.66-2a75.57,75.57,0,0,0,64.32,0c.87.71,1.76,1.39,2.66,2a68.68,68.68,0,0,1-10.87,5.19,77,77,0,0,0,6.89,11.1A105.25,105.25,0,0,0,126.6,80.22h0C129.24,52.84,122.09,29.11,107.7,8.07ZM42.45,65.69C36.18,65.69,31,60,31,53s5-12.74,11.43-12.74S54,46,53.89,53,48.84,65.69,42.45,65.69Zm42.24,0C78.41,65.69,73.31,60,73.31,53s5-12.74,11.43-12.74S96.3,46,96.19,53,91.08,65.69,84.69,65.69Z" />
+                    </svg>
+                    JOIN COMMUNITY
+                </button>
+                <select id="ver" style="margin-top: 10px;"></select>
+                <button class="btn" id="launchBtn" style="margin-top: 10px;">LAUNCH CLIENT</button>
+            </div>
+        </div> <div class="main">
+            <div class="search-container">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+                    <h3 style="margin: 0; font-size: 16px; color: #5865F2;">MOD EXPLORER</h3>
+                    <button class="btn-mini" id="modCount" onclick="window.openModal()" style="border-color: #5865F2; color: #5865F2; font-size: 11px;">
+                        0 MODS SELECTED (VIEW)
+                    </button>
+                </div>
+                <input type="text" id="search" placeholder="Search Modrinth (Sodium, Iris, etc...)">
+                <div style="margin-top: 10px; display: flex; gap: 10px;">
+                    <input type="text" id="manualId" placeholder="Force Add ID..." style="flex: 1; font-size: 12px;">
+                    <button class="btn" onclick="window.forceAdd()" style="width: 100px; font-size: 11px; padding: 0; height: 35px;">FORCE ADD</button>
+                </div>
+            </div>
+            <div id="modDisplay" class="mod-grid"></div>
+        </div>
+    </div>
+
+    <div id="selectedModsModal" class="modal-overlay" style="display: none;">
+        <div class="modal-content">
+            <div style="display: flex; justify-content: space-between; align-items: center; padding-bottom: 15px; border-bottom: 1px solid rgba(255,255,255,0.05);">
+                <h3 style="margin: 0; color: #5865F2; font-size: 16px;">SELECTED MODS</h3>
+                <div class="delete-btn" onclick="window.closeModal()" style="margin: 0;">×</div>
+            </div>
+
+            <div id="selectedModsList" class="selected-mods-list"></div>
+
+            <div style="display: flex; justify-content: space-between; align-items: center; padding-top: 15px; border-top: 1px solid rgba(255,255,255,0.05);">
+                <button class="btn-mini" onclick="window.clearAllMods()" style="border-color: #ff4b4b; color: #ff4b4b;">CLEAR ALL</button>
+                <button class="btn" onclick="window.closeModal()" style="width: auto; padding: 8px 20px; font-size: 11px;">DONE</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="status-bar">
+        <span id="status-text" style="color: #5865F2;">SYSTEM READY</span>
+        <span>STELLAR ENGINE V1.0.0</span>
+    </div>
+
+    <script>
+        const { ipcRenderer, shell } = require('electron');
+        let accounts = JSON.parse(localStorage.getItem('accounts')) || [];
+        let selectedAcc = localStorage.getItem('selectedAcc') || '';
+        let enabledMods = JSON.parse(localStorage.getItem('enabledMods')) || {};
+        let lastResults = [];
+
+        // --- ACCOUNT LOGIC ---
+        window.displayAccounts = () => {
+            const list = document.getElementById('accList');
+            list.innerHTML = accounts.map(acc => `
+                        <div class="acc-item ${selectedAcc === acc ? 'active-acc' : ''}" onclick="window.selectAccount('${acc}')">
+                            <div style="display: flex; align-items: center; gap: 10px; pointer-events: none;">
+                                <img src="https://mc-heads.net/avatar/${acc}/24" style="border-radius: 4px;">
+                                <span>${acc}</span>
+                            </div>
+                            <div class="delete-btn" onclick="window.removeAccount(event, '${acc}')">×</div>
+                        </div>
+                    `).join('');
+        };
+
+        window.selectAccount = (username) => {
+            selectedAcc = username;
+            localStorage.setItem('selectedAcc', username);
+            window.displayAccounts();
+        };
+
+        window.removeAccount = (event, username) => {
+            event.stopPropagation();
+            accounts = accounts.filter(a => a !== username);
+            localStorage.setItem('accounts', JSON.stringify(accounts));
+            if (selectedAcc === username) selectedAcc = '';
+            window.displayAccounts();
+        };
+
+        document.getElementById('addAcc').onkeydown = (e) => {
+            if (e.key === 'Enter') {
+                const name = e.target.value.trim();
+                if (name && !accounts.includes(name)) {
+                    accounts.push(name);
+                    localStorage.setItem('accounts', JSON.stringify(accounts));
+                    if (accounts.length === 1) window.selectAccount(name);
+                    e.target.value = '';
+                    window.displayAccounts();
+                }
+            }
+        };
+
+        // --- MOD BROWSER LOGIC ---
+        window.displayMods = () => {
+            const grid = document.getElementById('modDisplay');
+            if (lastResults.length === 0) {
+                grid.innerHTML = '<div style="color: #666; padding: 20px;">Search for mods to begin...</div>';
+                return;
+            }
+            grid.innerHTML = lastResults.map(m => {
+                const id = m.project_id || m.id;
+                const isAdded = !!enabledMods[id];
+                return `
+                            <div class="mod-card">
+                                <img src="${m.icon_url || ''}" onerror="this.src='https://modrinth.com/favicon.ico'">
+                                <div class="mod-title">${m.title}</div>
+                                <button class="card-btn" onclick="window.toggleMod('${id}', '${m.title.replace(/'/g, "\\'")}')"
+                                        style="background:${isAdded ? '#ff4b4b' : '#5865F2'}; color:white; border:none;">
+                                    ${isAdded ? 'Remove' : 'Add'}
+                                </button>
+                            </div>
+                        `;
+            }).join('');
+        };
+
+        window.toggleMod = (id, title) => {
+            if (enabledMods[id]) delete enabledMods[id];
+            else enabledMods[id] = title;
+            localStorage.setItem('enabledMods', JSON.stringify(enabledMods));
+            window.displayMods();
+            window.updateCounterText();
+            // If modal is open, refresh it live
+            if (document.getElementById('selectedModsModal').style.display === 'flex') {
+                window.renderSelectedMods();
+            }
+        };
+
+        window.forceAdd = () => {
+            const id = document.getElementById('manualId').value.trim();
+            if (id) {
+                window.toggleMod(id, "Manual Add");
+                document.getElementById('manualId').value = '';
+            }
+        };
+
+        // --- MODAL LOGIC ---
+        window.openModal = () => {
+            window.renderSelectedMods();
+            document.getElementById('selectedModsModal').style.display = 'flex';
+        };
+
+        window.closeModal = () => {
+            document.getElementById('selectedModsModal').style.display = 'none';
+        };
+
+        window.renderSelectedMods = () => {
+            const list = document.getElementById('selectedModsList');
+            const keys = Object.keys(enabledMods);
+
+            if (keys.length === 0) {
+                list.innerHTML = '<div style="color: #666; text-align: center; padding-top: 20px;">No mods selected yet.</div>';
+                return;
+            }
+
+            list.innerHTML = keys.map(id => `
+                        <div class="sel-mod-item">
+                            <span>${enabledMods[id]}</span>
+                            <button class="remove-mod-btn" onclick="window.removeModFromModal('${id}')">Remove</button>
+                        </div>
+                    `).join('');
+        };
+
+        window.removeModFromModal = (id) => {
+            delete enabledMods[id];
+            localStorage.setItem('enabledMods', JSON.stringify(enabledMods));
+            window.renderSelectedMods();
+            window.displayMods();
+            window.updateCounterText();
+        };
+
+        window.clearAllMods = () => {
+            if (confirm("Clear all selected mods?")) {
+                enabledMods = {};
+                localStorage.setItem('enabledMods', '{}');
+                window.displayMods();
+                window.updateCounterText();
+                window.renderSelectedMods();
+                window.closeModal();
+            }
+        };
+
+        window.updateCounterText = () => {
+            document.getElementById('modCount').innerText = `${Object.keys(enabledMods).length} MODS SELECTED (VIEW)`;
+        };
+
+        // --- EXTERNAL LINKS ---
+        window.openDiscord = () => {
+            shell.openExternal('https://discord.gg/5eAzSgNVE6');
+        };
+
+        // --- IPC / LAUNCH LOGIC ---
+        // --- AUTO UPDATER UI ---
+        ipcRenderer.on('update-status', (event, message) => {
+            const statusText = document.getElementById('status-text');
+            statusText.innerText = message;
+            statusText.style.color = '#ffb84d'; // Turns orange so the user notices
+        });
+
+        document.getElementById('search').oninput = (e) => {
+            const query = e.target.value.trim();
+            const version = document.getElementById('ver').value;
+            if (query.length > 2) ipcRenderer.send('search-mods', { query, version });
+            else if (query.length === 0) { lastResults = []; window.displayMods(); }
+        };
+
+        ipcRenderer.on('mod-results', (event, hits) => {
+            lastResults = hits;
+            window.displayMods();
+        });
+
+        ipcRenderer.send('get-fabric-versions');
+        ipcRenderer.on('fabric-versions-list', (event, versions) => {
+            document.getElementById('ver').innerHTML = versions.map(v => `<option value="${v}">${v}</option>`).join('');
+        });
+
+        document.getElementById('launchBtn').onclick = () => {
+            if (!selectedAcc) return alert("Select an account!");
+            document.getElementById('status-text').innerText = "PREPARING ENGINE...";
+            ipcRenderer.send('launch', { username: selectedAcc, version: document.getElementById('ver').value, mods: enabledMods });
+        };
+
+        ipcRenderer.on('reset-ui', () => {
+            document.getElementById('status-text').innerText = "SYSTEM READY";
+            document.getElementById('launchBtn').innerText = "LAUNCH CLIENT";
+        });
+
+        // --- INIT ---
+        document.addEventListener('DOMContentLoaded', () => {
+            window.displayAccounts();
+            window.updateCounterText();
+            window.displayMods();
+        });
+    </script>
+</body>
+</html>
