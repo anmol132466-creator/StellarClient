@@ -154,17 +154,61 @@
         .main {
             flex: 1;
             padding: 30px;
+            padding-top: 0;
             display: flex;
             flex-direction: column;
             overflow: hidden;
         }
+
+        /* --- TAB BAR --- */
+        .tab-bar {
+            display: flex;
+            gap: 0;
+            padding: 20px 0 0 0;
+            margin-bottom: 20px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .tab-btn {
+            padding: 12px 20px;
+            background: transparent;
+            border: none;
+            color: rgba(255, 255, 255, 0.4);
+            font-weight: 700;
+            font-size: 12px;
+            letter-spacing: 1.5px;
+            cursor: pointer;
+            transition: 0.3s;
+            border-bottom: 2px solid transparent;
+            text-transform: uppercase;
+        }
+
+            .tab-btn:hover {
+                color: rgba(255, 255, 255, 0.7);
+            }
+
+            .tab-btn.active {
+                color: #5865F2;
+                border-bottom-color: #5865F2;
+            }
+
+        .tab-content {
+            display: none;
+            flex-direction: column;
+            flex: 1;
+            overflow: hidden;
+        }
+
+            .tab-content.active {
+                display: flex;
+            }
 
         .search-container {
             background: rgba(20, 20, 30, 0.7);
             padding: 20px;
             border-radius: 15px;
             border: 1px solid rgba(88, 101, 242, 0.2);
-            margin-bottom: 25px;
+            margin-bottom: 20px;
         }
 
         .mod-grid {
@@ -182,6 +226,34 @@
             border: 1px solid rgba(255, 255, 255, 0.05);
             text-align: center;
             transition: 0.3s;
+        }
+
+            .mod-card:hover {
+                transform: translateY(-5px);
+                border-color: #5865F2;
+            }
+
+            .mod-card img {
+                width: 50px;
+                border-radius: 8px;
+                margin-bottom: 10px;
+            }
+
+        .mod-title {
+            font-size: 13px;
+            font-weight: 600;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            margin-bottom: 10px;
+        }
+
+        .card-btn {
+            width: 100%;
+            padding: 8px;
+            border-radius: 6px;
+            font-weight: bold;
+            cursor: pointer;
         }
 
         .discord-btn {
@@ -207,34 +279,6 @@
                 color: white;
                 box-shadow: 0 0 15px rgba(88, 101, 242, 0.5);
             }
-
-        .mod-card:hover {
-            transform: translateY(-5px);
-            border-color: #5865F2;
-        }
-
-        .mod-card img {
-            width: 50px;
-            border-radius: 8px;
-            margin-bottom: 10px;
-        }
-
-        .mod-title {
-            font-size: 13px;
-            font-weight: 600;
-            white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
-            margin-bottom: 10px;
-        }
-
-        .card-btn {
-            width: 100%;
-            padding: 8px;
-            border-radius: 6px;
-            font-weight: bold;
-            cursor: pointer;
-        }
 
         .btn {
             width: 100%;
@@ -271,8 +315,9 @@
                 box-shadow: 0 0 10px rgba(88, 101, 242, 0.2);
             }
 
+        /* --- STATUS BAR + PROGRESS --- */
         .status-bar {
-            height: 22px;
+            height: 28px;
             background: rgba(0,0,0,0.5);
             display: flex;
             justify-content: space-between;
@@ -281,9 +326,42 @@
             font-size: 10px;
             border-top: 1px solid rgba(88, 101, 242, 0.1);
             color: rgba(255,255,255,0.4);
+            gap: 10px;
         }
 
-        /* --- 4. MODAL STYLES --- */
+        .progress-container {
+            flex: 1;
+            height: 4px;
+            background: rgba(255,255,255,0.05);
+            border-radius: 2px;
+            overflow: hidden;
+            display: none;
+        }
+
+            .progress-container.active {
+                display: block;
+            }
+
+        .progress-bar {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, #5865F2, #a033ff);
+            border-radius: 2px;
+            transition: width 0.3s ease;
+        }
+
+        .progress-bar.indeterminate {
+            width: 30%;
+            animation: indeterminate 1.5s infinite ease-in-out;
+        }
+
+        @keyframes indeterminate {
+            0% { margin-left: 0%; }
+            50% { margin-left: 70%; }
+            100% { margin-left: 0%; }
+        }
+
+        /* --- MODAL STYLES --- */
         .modal-overlay {
             position: fixed;
             top: 32px;
@@ -358,6 +436,144 @@
                 box-shadow: 0 0 10px rgba(255, 75, 75, 0.4);
             }
 
+        /* --- SETTINGS STYLES --- */
+        .settings-scroll {
+            overflow-y: auto;
+            flex: 1;
+            padding-right: 10px;
+        }
+
+        .settings-section {
+            background: rgba(20, 20, 30, 0.7);
+            border: 1px solid rgba(88, 101, 242, 0.15);
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 15px;
+        }
+
+        .settings-section-title {
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 2px;
+            color: #5865F2;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+        }
+
+        .setting-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 12px;
+        }
+
+            .setting-row:last-child {
+                margin-bottom: 0;
+            }
+
+        .setting-label {
+            font-size: 13px;
+            color: rgba(255, 255, 255, 0.7);
+            min-width: 120px;
+        }
+
+        .setting-input {
+            width: 200px;
+            padding: 8px 12px;
+            font-size: 12px;
+        }
+
+        .setting-select {
+            width: 200px;
+            padding: 8px 12px;
+            font-size: 12px;
+            background: rgba(0, 0, 0, 0.4);
+            border: 1px solid #333;
+            color: white;
+            border-radius: 8px;
+            outline: none;
+        }
+
+        .setting-row-inline {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .setting-input-small {
+            width: 80px;
+            padding: 8px 12px;
+            font-size: 12px;
+            text-align: center;
+        }
+
+        .browse-btn {
+            padding: 8px 14px;
+            background: rgba(88, 101, 242, 0.15);
+            border: 1px solid rgba(88, 101, 242, 0.3);
+            color: #5865F2;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 11px;
+            font-weight: 700;
+            transition: 0.2s;
+            white-space: nowrap;
+        }
+
+            .browse-btn:hover {
+                background: #5865F2;
+                color: white;
+            }
+
+        /* Toggle Switch */
+        .toggle {
+            position: relative;
+            width: 44px;
+            height: 24px;
+            cursor: pointer;
+        }
+
+        .toggle input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+            position: absolute;
+        }
+
+        .toggle-slider {
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            transition: 0.3s;
+        }
+
+            .toggle-slider::before {
+                content: '';
+                position: absolute;
+                width: 18px;
+                height: 18px;
+                left: 3px;
+                bottom: 3px;
+                background: white;
+                border-radius: 50%;
+                transition: 0.3s;
+            }
+
+        .toggle input:checked + .toggle-slider {
+            background: #5865F2;
+        }
+
+        .toggle input:checked + .toggle-slider::before {
+            transform: translateX(20px);
+        }
+
+        .settings-actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 5px;
+        }
+
         ::-webkit-scrollbar {
             width: 4px;
         }
@@ -398,35 +614,196 @@
                 <select id="ver" style="margin-top: 10px;"></select>
                 <button class="btn" id="launchBtn" style="margin-top: 10px;">LAUNCH CLIENT</button>
             </div>
-        </div> <div class="main">
-            <div class="search-container">
-                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
-                    <h3 style="margin: 0; font-size: 16px; color: #5865F2;">MOD EXPLORER</h3>
-                    <button class="btn-mini" id="modCount" onclick="window.openModal()" style="border-color: #5865F2; color: #5865F2; font-size: 11px;">
-                        0 MODS SELECTED (VIEW)
+        </div>
+
+        <div class="main">
+            <!-- TAB BAR -->
+            <div class="tab-bar">
+                <button class="tab-btn active" data-tab="mods">🧩 Mods</button>
+                <button class="tab-btn" data-tab="shaders">✨ Shaders</button>
+                <button class="tab-btn" data-tab="textures">🎨 Textures</button>
+                <button class="tab-btn" data-tab="settings">⚙️ Settings</button>
+            </div>
+
+            <!-- MODS TAB -->
+            <div class="tab-content active" id="tab-mods">
+                <div class="search-container">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+                        <h3 style="margin: 0; font-size: 16px; color: #5865F2;">MOD EXPLORER</h3>
+                        <button class="btn-mini" id="modCount" onclick="window.openModal('mods')" style="border-color: #5865F2; color: #5865F2; font-size: 11px;">
+                            0 MODS SELECTED (VIEW)
+                        </button>
+                    </div>
+                    <input type="text" id="search" placeholder="Search Modrinth (Sodium, Iris, etc...)">
+                    <div style="margin-top: 10px; display: flex; gap: 10px;">
+                        <input type="text" id="manualId" placeholder="Force Add ID..." style="flex: 1; font-size: 12px;">
+                        <button class="btn" onclick="window.forceAdd('mods')" style="width: 100px; font-size: 11px; padding: 0; height: 35px;">FORCE ADD</button>
+                    </div>
+                </div>
+                <div id="modDisplay" class="mod-grid"></div>
+            </div>
+
+            <!-- SHADERS TAB -->
+            <div class="tab-content" id="tab-shaders">
+                <div class="search-container">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+                        <h3 style="margin: 0; font-size: 16px; color: #5865F2;">SHADER EXPLORER</h3>
+                        <button class="btn-mini" id="shaderCount" onclick="window.openModal('shaders')" style="border-color: #5865F2; color: #5865F2; font-size: 11px;">
+                            0 SHADERS SELECTED (VIEW)
+                        </button>
+                    </div>
+                    <input type="text" id="shaderSearch" placeholder="Search shaders (BSL, Complementary, etc...)">
+                    <button class="btn-mini" onclick="window.openShadersFolder()" style="width: 100%; margin-top: 10px; border-color: #5865F2; color: #5865F2; padding: 10px; font-size: 11px;">
+                        📂 OPEN SHADERS FOLDER
                     </button>
                 </div>
-                <input type="text" id="search" placeholder="Search Modrinth (Sodium, Iris, etc...)">
-                <div style="margin-top: 10px; display: flex; gap: 10px;">
-                    <input type="text" id="manualId" placeholder="Force Add ID..." style="flex: 1; font-size: 12px;">
-                    <button class="btn" onclick="window.forceAdd()" style="width: 100px; font-size: 11px; padding: 0; height: 35px;">FORCE ADD</button>
+                <div id="shaderDisplay" class="mod-grid"></div>
+            </div>
+
+            <!-- TEXTURES TAB -->
+            <div class="tab-content" id="tab-textures">
+                <div class="search-container">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+                        <h3 style="margin: 0; font-size: 16px; color: #5865F2;">TEXTURE PACK EXPLORER</h3>
+                        <button class="btn-mini" id="textureCount" onclick="window.openModal('textures')" style="border-color: #5865F2; color: #5865F2; font-size: 11px;">
+                            0 TEXTURES SELECTED (VIEW)
+                        </button>
+                    </div>
+                    <input type="text" id="textureSearch" placeholder="Search textures (Faithful, PureBDcraft, etc...)">
+                    <button class="btn-mini" onclick="window.openTexturesFolder()" style="width: 100%; margin-top: 10px; border-color: #5865F2; color: #5865F2; padding: 10px; font-size: 11px;">
+                        📂 OPEN TEXTURES FOLDER
+                    </button>
+                </div>
+                <div id="textureDisplay" class="mod-grid"></div>
+            </div>
+
+            <!-- SETTINGS TAB -->
+            <div class="tab-content" id="tab-settings">
+                <div class="settings-scroll">
+                    <div class="settings-section">
+                        <div class="settings-section-title">Memory</div>
+                        <div class="setting-row">
+                            <span class="setting-label">Minimum RAM</span>
+                            <select class="setting-select" id="set-ramMin">
+                                <option value="1G">1 GB</option>
+                                <option value="2G" selected>2 GB</option>
+                                <option value="3G">3 GB</option>
+                                <option value="4G">4 GB</option>
+                                <option value="6G">6 GB</option>
+                                <option value="8G">8 GB</option>
+                            </select>
+                        </div>
+                        <div class="setting-row">
+                            <span class="setting-label">Maximum RAM</span>
+                            <select class="setting-select" id="set-ramMax">
+                                <option value="2G">2 GB</option>
+                                <option value="4G" selected>4 GB</option>
+                                <option value="6G">6 GB</option>
+                                <option value="8G">8 GB</option>
+                                <option value="12G">12 GB</option>
+                                <option value="16G">16 GB</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="settings-section">
+                        <div class="settings-section-title">Java</div>
+                        <div class="setting-row">
+                            <span class="setting-label">Java Path</span>
+                            <div class="setting-row-inline">
+                                <input type="text" class="setting-input" id="set-javaPath" placeholder="Auto (bundled JRE 21)" style="width: 160px;">
+                                <button class="browse-btn" onclick="ipcRenderer.send('browse-java-path')">Browse</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="settings-section">
+                        <div class="settings-section-title">Performance</div>
+                        <div class="setting-row">
+                            <span class="setting-label">GPU Preference</span>
+                            <select class="setting-select" id="set-gpuPreference">
+                                <option value="auto">System Default</option>
+                                <option value="1">Power Saving (Integrated)</option>
+                                <option value="2" selected>High Performance (Dedicated)</option>
+                            </select>
+                        </div>
+                        <div class="setting-row">
+                            <span class="setting-label" style="line-height: 1.4;">
+                                Aggressive Optimizations<br>
+                                <span style="font-size: 9px; color: rgba(255,255,255,0.5); font-weight: normal;">Boosts FPS & reduces stutters automatically</span>
+                            </span>
+                            <label class="toggle">
+                                <input type="checkbox" id="set-optimizeGame" checked>
+                                <span class="toggle-slider"></span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="settings-section">
+                        <div class="settings-section-title">Display</div>
+                        <div class="setting-row">
+                            <span class="setting-label">Resolution</span>
+                            <div class="setting-row-inline">
+                                <input type="number" class="setting-input-small" id="set-resWidth" value="854" min="640" max="3840">
+                                <span style="color: #555;">×</span>
+                                <input type="number" class="setting-input-small" id="set-resHeight" value="480" min="360" max="2160">
+                            </div>
+                        </div>
+                        <div class="setting-row">
+                            <span class="setting-label">Fullscreen</span>
+                            <label class="toggle">
+                                <input type="checkbox" id="set-fullscreen">
+                                <span class="toggle-slider"></span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="settings-section">
+                        <div class="settings-section-title">Advanced</div>
+                        <div class="setting-row">
+                            <span class="setting-label">JVM Arguments</span>
+                            <input type="text" class="setting-input" id="set-jvmArgs" placeholder="-XX:+UseG1GC ..." style="width: 200px;">
+                        </div>
+                        <div class="setting-row">
+                            <span class="setting-label">Game Directory</span>
+                            <div class="setting-row-inline">
+                                <input type="text" class="setting-input" id="set-gameDir" placeholder="Default" style="width: 160px;">
+                                <button class="browse-btn" onclick="ipcRenderer.send('browse-game-dir')">Browse</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="settings-section">
+                        <div class="settings-section-title">Behavior</div>
+                        <div class="setting-row">
+                            <span class="setting-label">When game starts</span>
+                            <select class="setting-select" id="set-closeBehavior">
+                                <option value="hide">Hide launcher</option>
+                                <option value="minimize">Minimize launcher</option>
+                                <option value="keep">Keep open</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="settings-actions">
+                        <button class="btn" onclick="window.saveSettings()" style="flex: 1; padding: 12px; font-size: 12px;">💾 SAVE SETTINGS</button>
+                        <button class="btn-mini" onclick="window.resetSettings()" style="border-color: #ff4b4b; color: #ff4b4b; padding: 12px 20px; font-size: 11px;">RESET</button>
+                    </div>
                 </div>
             </div>
-            <div id="modDisplay" class="mod-grid"></div>
         </div>
     </div>
 
-    <div id="selectedModsModal" class="modal-overlay" style="display: none;">
+    <!-- CONTENT MODAL (shared by mods, shaders, textures) -->
+    <div id="contentModal" class="modal-overlay" style="display: none;">
         <div class="modal-content">
             <div style="display: flex; justify-content: space-between; align-items: center; padding-bottom: 15px; border-bottom: 1px solid rgba(255,255,255,0.05);">
-                <h3 style="margin: 0; color: #5865F2; font-size: 16px;">SELECTED MODS</h3>
+                <h3 style="margin: 0; color: #5865F2; font-size: 16px;" id="modalTitle">SELECTED ITEMS</h3>
                 <div class="delete-btn" onclick="window.closeModal()" style="margin: 0;">×</div>
             </div>
-
-            <div id="selectedModsList" class="selected-mods-list"></div>
-
+            <div id="modalItemsList" class="selected-mods-list"></div>
             <div style="display: flex; justify-content: space-between; align-items: center; padding-top: 15px; border-top: 1px solid rgba(255,255,255,0.05);">
-                <button class="btn-mini" onclick="window.clearAllMods()" style="border-color: #ff4b4b; color: #ff4b4b;">CLEAR ALL</button>
+                <button class="btn-mini" id="modalClearBtn" style="border-color: #ff4b4b; color: #ff4b4b;">CLEAR ALL</button>
                 <button class="btn" onclick="window.closeModal()" style="width: auto; padding: 8px 20px; font-size: 11px;">DONE</button>
             </div>
         </div>
@@ -434,7 +811,10 @@
 
     <div class="status-bar">
         <span id="status-text" style="color: #5865F2;">SYSTEM READY</span>
-        <span>STELLAR ENGINE V1.0.0</span>
+        <div class="progress-container" id="progressContainer">
+            <div class="progress-bar" id="progressBar"></div>
+        </div>
+        <span>STELLAR ENGINE V2.0.0</span>
     </div>
 
     <script>
@@ -442,35 +822,63 @@
         let accounts = JSON.parse(localStorage.getItem('accounts')) || [];
         let selectedAcc = localStorage.getItem('selectedAcc') || '';
         let enabledMods = JSON.parse(localStorage.getItem('enabledMods')) || {};
-        let lastResults = [];
+        let enabledShaders = JSON.parse(localStorage.getItem('enabledShaders')) || {};
+        let enabledTextures = JSON.parse(localStorage.getItem('enabledTextures')) || {};
+        let lastModResults = [];
+        let lastShaderResults = [];
+        let lastTextureResults = [];
+        let searchDebounceTimer = null;
+        let activeModalType = 'mods';
+
+        // --- UTILITIES ---
+        function escapeHtml(str) {
+            const div = document.createElement('div');
+            div.textContent = str;
+            return div.innerHTML;
+        }
+
+        function getContentStore(type) {
+            if (type === 'mods') return enabledMods;
+            if (type === 'shaders') return enabledShaders;
+            if (type === 'textures') return enabledTextures;
+        }
+
+        function setContentStore(type, data) {
+            if (type === 'mods') enabledMods = data;
+            if (type === 'shaders') enabledShaders = data;
+            if (type === 'textures') enabledTextures = data;
+        }
+
+        function saveContentStore(type) {
+            const key = type === 'mods' ? 'enabledMods' : type === 'shaders' ? 'enabledShaders' : 'enabledTextures';
+            localStorage.setItem(key, JSON.stringify(getContentStore(type)));
+        }
+
+        // --- TAB SWITCHING ---
+        document.querySelectorAll('.tab-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+                document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+                btn.classList.add('active');
+                document.getElementById('tab-' + btn.dataset.tab).classList.add('active');
+            });
+        });
 
         // --- ACCOUNT LOGIC ---
         window.displayAccounts = () => {
             const list = document.getElementById('accList');
-            list.innerHTML = accounts.map(acc => `
-                        <div class="acc-item ${selectedAcc === acc ? 'active-acc' : ''}" onclick="window.selectAccount('${acc}')">
-                            <div style="display: flex; align-items: center; gap: 10px; pointer-events: none;">
-                                <img src="https://mc-heads.net/avatar/${acc}/24" style="border-radius: 4px;">
-                                <span>${acc}</span>
-                            </div>
-                            <div class="delete-btn" onclick="window.removeAccount(event, '${acc}')">×</div>
+            list.innerHTML = accounts.map(acc => {
+                const safeAcc = escapeHtml(acc);
+                return `
+                    <div class="acc-item ${selectedAcc === acc ? 'active-acc' : ''}" onclick="window.selectAccount('${safeAcc}')">
+                        <div style="display: flex; align-items: center; gap: 10px; pointer-events: none;">
+                            <img src="https://mc-heads.net/avatar/${encodeURIComponent(acc)}/24" style="border-radius: 4px;">
+                            <span>${safeAcc}</span>
                         </div>
-                    `).join('');
-        };
-
-        window.openModsFolder = async () => {
-            // We use the 'fs' module to check if the folder exists
-            const fs = require('fs');
-            const path = require('path');
-            const modsPath = path.join(process.env.APPDATA, '.stellar', 'mods');
-
-            // Create the folder if it doesn't exist so the button doesn't "break"
-            if (!fs.existsSync(modsPath)) {
-                fs.mkdirSync(modsPath, { recursive: true });
-            }
-
-            // Open the folder
-            await shell.openPath(modsPath);
+                        <div class="delete-btn" onclick="window.removeAccount(event, '${safeAcc}')">×</div>
+                    </div>
+                `;
+            }).join('');
         };
 
         window.selectAccount = (username) => {
@@ -483,7 +891,10 @@
             event.stopPropagation();
             accounts = accounts.filter(a => a !== username);
             localStorage.setItem('accounts', JSON.stringify(accounts));
-            if (selectedAcc === username) selectedAcc = '';
+            if (selectedAcc === username) {
+                selectedAcc = '';
+                localStorage.setItem('selectedAcc', '');
+            }
             window.displayAccounts();
         };
 
@@ -500,145 +911,305 @@
             }
         };
 
-        // --- MOD BROWSER LOGIC ---
-        window.displayMods = () => {
-            const grid = document.getElementById('modDisplay');
-            if (lastResults.length === 0) {
-                grid.innerHTML = '<div style="color: #666; padding: 20px;">Search for mods to begin...</div>';
+        // --- GENERIC CONTENT BROWSER LOGIC ---
+        function displayContent(type, results, gridId) {
+            const grid = document.getElementById(gridId);
+            const store = getContentStore(type);
+            if (results.length === 0) {
+                grid.innerHTML = '<div style="color: #666; padding: 20px;">Search to browse content...</div>';
                 return;
             }
-            grid.innerHTML = lastResults.map(m => {
+            grid.innerHTML = results.map(m => {
                 const id = m.project_id || m.id;
-                const isAdded = !!enabledMods[id];
+                const isAdded = !!store[id];
+                const safeTitle = escapeHtml(m.title);
                 return `
-                            <div class="mod-card">
-                                <img src="${m.icon_url || ''}" onerror="this.src='https://modrinth.com/favicon.ico'">
-                                <div class="mod-title">${m.title}</div>
-                                <button class="card-btn" onclick="window.toggleMod('${id}', '${m.title.replace(/'/g, "\\'")}')"
-                                        style="background:${isAdded ? '#ff4b4b' : '#5865F2'}; color:white; border:none;">
-                                    ${isAdded ? 'Remove' : 'Add'}
-                                </button>
-                            </div>
-                        `;
+                    <div class="mod-card">
+                        <img src="${m.icon_url || ''}" onerror="this.src='https://modrinth.com/favicon.ico'">
+                        <div class="mod-title">${safeTitle}</div>
+                        <button class="card-btn" onclick="window.toggleContent('${type}', '${escapeHtml(id)}', '${safeTitle.replace(/'/g, "\\\\'")}')"
+                                style="background:${isAdded ? '#ff4b4b' : '#5865F2'}; color:white; border:none;">
+                            ${isAdded ? 'Remove' : 'Add'}
+                        </button>
+                    </div>
+                `;
             }).join('');
-        };
+        }
 
-        window.toggleMod = (id, title) => {
-            if (enabledMods[id]) delete enabledMods[id];
-            else enabledMods[id] = title;
-            localStorage.setItem('enabledMods', JSON.stringify(enabledMods));
-            window.displayMods();
-            window.updateCounterText();
-            // If modal is open, refresh it live
-            if (document.getElementById('selectedModsModal').style.display === 'flex') {
-                window.renderSelectedMods();
+        window.toggleContent = (type, id, title) => {
+            const store = getContentStore(type);
+            if (store[id]) delete store[id];
+            else store[id] = title;
+            saveContentStore(type);
+            window.refreshDisplay(type);
+            window.updateCounter(type);
+            if (document.getElementById('contentModal').style.display === 'flex' && activeModalType === type) {
+                window.renderModalItems(type);
             }
         };
 
-        window.forceAdd = () => {
-            const id = document.getElementById('manualId').value.trim();
+        window.refreshDisplay = (type) => {
+            if (type === 'mods') displayContent('mods', lastModResults, 'modDisplay');
+            if (type === 'shaders') displayContent('shaders', lastShaderResults, 'shaderDisplay');
+            if (type === 'textures') displayContent('textures', lastTextureResults, 'textureDisplay');
+        };
+
+        window.updateCounter = (type) => {
+            const store = getContentStore(type);
+            const count = Object.keys(store).length;
+            if (type === 'mods') document.getElementById('modCount').innerText = `${count} MODS SELECTED (VIEW)`;
+            if (type === 'shaders') document.getElementById('shaderCount').innerText = `${count} SHADERS SELECTED (VIEW)`;
+            if (type === 'textures') document.getElementById('textureCount').innerText = `${count} TEXTURES SELECTED (VIEW)`;
+        };
+
+        window.forceAdd = (type) => {
+            const inputId = type === 'mods' ? 'manualId' : type === 'shaders' ? 'shaderManualId' : 'textureManualId';
+            const el = document.getElementById(inputId);
+            if (!el) return;
+            const id = el.value.trim();
             if (id) {
-                window.toggleMod(id, "Manual Add");
-                document.getElementById('manualId').value = '';
+                window.toggleContent(type, id, 'Manual Add');
+                el.value = '';
             }
         };
 
-        // --- MODAL LOGIC ---
-        window.openModal = () => {
-            window.renderSelectedMods();
-            document.getElementById('selectedModsModal').style.display = 'flex';
+        // --- MODAL LOGIC (SHARED) ---
+        window.openModal = (type) => {
+            activeModalType = type;
+            const titles = { mods: 'SELECTED MODS', shaders: 'SELECTED SHADERS', textures: 'SELECTED TEXTURES' };
+            document.getElementById('modalTitle').innerText = titles[type] || 'SELECTED';
+            document.getElementById('modalClearBtn').onclick = () => window.clearAll(type);
+            window.renderModalItems(type);
+            document.getElementById('contentModal').style.display = 'flex';
         };
 
         window.closeModal = () => {
-            document.getElementById('selectedModsModal').style.display = 'none';
+            document.getElementById('contentModal').style.display = 'none';
         };
 
-        window.renderSelectedMods = () => {
-            const list = document.getElementById('selectedModsList');
-            const keys = Object.keys(enabledMods);
-
+        window.renderModalItems = (type) => {
+            const store = getContentStore(type);
+            const list = document.getElementById('modalItemsList');
+            const keys = Object.keys(store);
             if (keys.length === 0) {
-                list.innerHTML = '<div style="color: #666; text-align: center; padding-top: 20px;">No mods selected yet.</div>';
+                list.innerHTML = '<div style="color: #666; text-align: center; padding-top: 20px;">Nothing selected yet.</div>';
                 return;
             }
-
             list.innerHTML = keys.map(id => `
-                        <div class="sel-mod-item">
-                            <span>${enabledMods[id]}</span>
-                            <button class="remove-mod-btn" onclick="window.removeModFromModal('${id}')">Remove</button>
-                        </div>
-                    `).join('');
+                <div class="sel-mod-item">
+                    <span>${escapeHtml(store[id])}</span>
+                    <button class="remove-mod-btn" onclick="window.removeFromModal('${type}', '${escapeHtml(id)}')">Remove</button>
+                </div>
+            `).join('');
         };
 
-        window.removeModFromModal = (id) => {
-            delete enabledMods[id];
-            localStorage.setItem('enabledMods', JSON.stringify(enabledMods));
-            window.renderSelectedMods();
-            window.displayMods();
-            window.updateCounterText();
+        window.removeFromModal = (type, id) => {
+            const store = getContentStore(type);
+            delete store[id];
+            saveContentStore(type);
+            window.renderModalItems(type);
+            window.refreshDisplay(type);
+            window.updateCounter(type);
         };
 
-        window.clearAllMods = () => {
-            if (confirm("Clear all selected mods?")) {
-                enabledMods = {};
-                localStorage.setItem('enabledMods', '{}');
-                window.displayMods();
-                window.updateCounterText();
-                window.renderSelectedMods();
+        window.clearAll = (type) => {
+            if (confirm(`Clear all selected ${type}?`)) {
+                setContentStore(type, {});
+                saveContentStore(type);
+                window.refreshDisplay(type);
+                window.updateCounter(type);
+                window.renderModalItems(type);
                 window.closeModal();
             }
         };
 
-        window.updateCounterText = () => {
-            document.getElementById('modCount').innerText = `${Object.keys(enabledMods).length} MODS SELECTED (VIEW)`;
-        };
+        // --- FOLDER OPENERS ---
+        window.openModsFolder = () => ipcRenderer.send('open-mods-folder');
+        window.openShadersFolder = () => ipcRenderer.send('open-shaders-folder');
+        window.openTexturesFolder = () => ipcRenderer.send('open-textures-folder');
+        window.openDiscord = () => shell.openExternal('https://discord.gg/5eAzSgNVE6');
 
-        // --- EXTERNAL LINKS ---
-        window.openDiscord = () => {
-            shell.openExternal('https://discord.gg/5eAzSgNVE6');
-        };
+        // --- SEARCH LOGIC (DEBOUNCED) ---
+        function setupSearch(inputId, ipcChannel, resultHandler) {
+            let timer = null;
+            document.getElementById(inputId).oninput = (e) => {
+                const query = e.target.value.trim();
+                const version = document.getElementById('ver').value;
+                clearTimeout(timer);
+                if (query.length > 2) {
+                    timer = setTimeout(() => {
+                        ipcRenderer.send(ipcChannel, { query, version });
+                    }, 400);
+                } else if (query.length === 0) {
+                    resultHandler([]);
+                }
+            };
+        }
 
-        // --- IPC / LAUNCH LOGIC ---
-        // --- AUTO UPDATER UI ---
-        ipcRenderer.on('update-status', (event, message) => {
-            const statusText = document.getElementById('status-text');
-            statusText.innerText = message;
-            statusText.style.color = '#ffb84d'; // Turns orange so the user notices
-        });
+        setupSearch('search', 'search-mods', (hits) => { lastModResults = hits; window.refreshDisplay('mods'); });
+        setupSearch('shaderSearch', 'search-shaders', (hits) => { lastShaderResults = hits; window.refreshDisplay('shaders'); });
+        setupSearch('textureSearch', 'search-textures', (hits) => { lastTextureResults = hits; window.refreshDisplay('textures'); });
 
-        document.getElementById('search').oninput = (e) => {
-            const query = e.target.value.trim();
-            const version = document.getElementById('ver').value;
-            if (query.length > 2) ipcRenderer.send('search-mods', { query, version });
-            else if (query.length === 0) { lastResults = []; window.displayMods(); }
-        };
+        ipcRenderer.on('mod-results', (event, hits) => { lastModResults = hits; window.refreshDisplay('mods'); });
+        ipcRenderer.on('shader-results', (event, hits) => { lastShaderResults = hits; window.refreshDisplay('shaders'); });
+        ipcRenderer.on('texture-results', (event, hits) => { lastTextureResults = hits; window.refreshDisplay('textures'); });
 
-        ipcRenderer.on('mod-results', (event, hits) => {
-            lastResults = hits;
-            window.displayMods();
-        });
-
+        // --- VERSION DROPDOWN ---
         ipcRenderer.send('get-fabric-versions');
         ipcRenderer.on('fabric-versions-list', (event, versions) => {
             document.getElementById('ver').innerHTML = versions.map(v => `<option value="${v}">${v}</option>`).join('');
         });
 
-        document.getElementById('launchBtn').onclick = () => {
-            if (!selectedAcc) return alert("Select an account!");
-            document.getElementById('status-text').innerText = "PREPARING ENGINE...";
-            ipcRenderer.send('launch', { username: selectedAcc, version: document.getElementById('ver').value, mods: enabledMods });
+        document.getElementById('ver').onchange = () => {
+            const version = document.getElementById('ver').value;
+            const modQuery = document.getElementById('search').value.trim();
+            const shaderQuery = document.getElementById('shaderSearch').value.trim();
+            const textureQuery = document.getElementById('textureSearch').value.trim();
+            if (modQuery.length > 2) ipcRenderer.send('search-mods', { query: modQuery, version });
+            if (shaderQuery.length > 2) ipcRenderer.send('search-shaders', { query: shaderQuery, version });
+            if (textureQuery.length > 2) ipcRenderer.send('search-textures', { query: textureQuery, version });
         };
 
+        // --- SETTINGS LOGIC ---
+        window.loadSettingsUI = (settings) => {
+            document.getElementById('set-ramMin').value = settings.ramMin || '2G';
+            document.getElementById('set-ramMax').value = settings.ramMax || '4G';
+            document.getElementById('set-javaPath').value = settings.javaPath || '';
+            document.getElementById('set-gpuPreference').value = settings.gpuPreference || '2';
+            document.getElementById('set-optimizeGame').checked = settings.optimizeGame !== false;
+            document.getElementById('set-resWidth').value = settings.resWidth || 854;
+            document.getElementById('set-resHeight').value = settings.resHeight || 480;
+            document.getElementById('set-fullscreen').checked = settings.fullscreen || false;
+            document.getElementById('set-jvmArgs').value = settings.jvmArgs || '';
+            document.getElementById('set-gameDir').value = settings.gameDir || '';
+            document.getElementById('set-closeBehavior').value = settings.closeBehavior || 'hide';
+        };
+
+        window.saveSettings = () => {
+            const settings = {
+                ramMin: document.getElementById('set-ramMin').value,
+                ramMax: document.getElementById('set-ramMax').value,
+                javaPath: document.getElementById('set-javaPath').value,
+                gpuPreference: document.getElementById('set-gpuPreference').value,
+                optimizeGame: document.getElementById('set-optimizeGame').checked,
+                resWidth: parseInt(document.getElementById('set-resWidth').value) || 854,
+                resHeight: parseInt(document.getElementById('set-resHeight').value) || 480,
+                fullscreen: document.getElementById('set-fullscreen').checked,
+                jvmArgs: document.getElementById('set-jvmArgs').value,
+                gameDir: document.getElementById('set-gameDir').value,
+                closeBehavior: document.getElementById('set-closeBehavior').value
+            };
+            ipcRenderer.send('save-settings', settings);
+        };
+
+        window.resetSettings = () => {
+            if (confirm('Reset all settings to defaults?')) {
+                ipcRenderer.send('reset-settings');
+            }
+        };
+
+        ipcRenderer.on('settings-data', (event, settings) => {
+            window.loadSettingsUI(settings);
+        });
+
+        ipcRenderer.on('settings-saved', (event, success) => {
+            const statusText = document.getElementById('status-text');
+            if (success) {
+                statusText.innerText = '✓ SETTINGS SAVED';
+                statusText.style.color = '#43b581';
+            } else {
+                statusText.innerText = '✗ SAVE FAILED';
+                statusText.style.color = '#ff4b4b';
+            }
+            setTimeout(() => {
+                statusText.innerText = 'SYSTEM READY';
+                statusText.style.color = '#5865F2';
+            }, 2000);
+        });
+
+        ipcRenderer.on('java-path-selected', (event, filePath) => {
+            document.getElementById('set-javaPath').value = filePath;
+        });
+
+        ipcRenderer.on('game-dir-selected', (event, dirPath) => {
+            document.getElementById('set-gameDir').value = dirPath;
+        });
+
+        // Load settings on startup
+        ipcRenderer.send('get-settings');
+
+        // --- LAUNCH LOGIC ---
+        document.getElementById('launchBtn').onclick = () => {
+            if (!selectedAcc) {
+                const statusText = document.getElementById('status-text');
+                statusText.innerText = '⚠️ SELECT AN ACCOUNT TO LAUNCH';
+                statusText.style.color = '#ff4b4b';
+                setTimeout(() => {
+                    statusText.innerText = 'SYSTEM READY';
+                    statusText.style.color = '#5865F2';
+                }, 3000);
+                return;
+            }
+            const btn = document.getElementById('launchBtn');
+            btn.disabled = true;
+            btn.innerText = 'LAUNCHING...';
+            btn.style.opacity = '0.6';
+            btn.style.cursor = 'not-allowed';
+
+            document.getElementById('status-text').innerText = 'PREPARING ENGINE...';
+            document.getElementById('progressContainer').classList.add('active');
+            document.getElementById('progressBar').classList.add('indeterminate');
+
+            ipcRenderer.send('launch', {
+                username: selectedAcc,
+                version: document.getElementById('ver').value,
+                mods: enabledMods,
+                shaders: enabledShaders,
+                textures: enabledTextures
+            });
+        };
+
+        // --- PROGRESS & ERROR REPORTING ---
+        ipcRenderer.on('launch-progress', (event, { step, detail }) => {
+            const statusText = document.getElementById('status-text');
+            statusText.innerText = detail.toUpperCase();
+            statusText.style.color = '#ffb84d';
+        });
+
+        ipcRenderer.on('launch-error', (event, message) => {
+            const statusText = document.getElementById('status-text');
+            statusText.innerText = '✗ ' + message.toUpperCase();
+            statusText.style.color = '#ff4b4b';
+        });
+
+        ipcRenderer.on('update-status', (event, message) => {
+            const statusText = document.getElementById('status-text');
+            statusText.innerText = message;
+            statusText.style.color = '#ffb84d';
+        });
+
         ipcRenderer.on('reset-ui', () => {
-            document.getElementById('status-text').innerText = "SYSTEM READY";
-            document.getElementById('launchBtn').innerText = "LAUNCH CLIENT";
+            const btn = document.getElementById('launchBtn');
+            const statusText = document.getElementById('status-text');
+            statusText.innerText = 'SYSTEM READY';
+            statusText.style.color = '#5865F2';
+            btn.innerText = 'LAUNCH CLIENT';
+            btn.disabled = false;
+            btn.style.opacity = '1';
+            btn.style.cursor = 'pointer';
+            document.getElementById('progressContainer').classList.remove('active');
+            document.getElementById('progressBar').classList.remove('indeterminate');
         });
 
         // --- INIT ---
         document.addEventListener('DOMContentLoaded', () => {
             window.displayAccounts();
-            window.updateCounterText();
-            window.displayMods();
+            window.updateCounter('mods');
+            window.updateCounter('shaders');
+            window.updateCounter('textures');
+            window.refreshDisplay('mods');
+            window.refreshDisplay('shaders');
+            window.refreshDisplay('textures');
         });
     </script>
 </body>
