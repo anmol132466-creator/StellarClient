@@ -55,5 +55,4 @@ The resulting executable will be placed in the `dist/` directory.
 *   [Axios](https://axios-http.com/) - Network requests
 *   [Modrinth API](https://docs.modrinth.com/api-spec/) - Content discovery
 
-## 📄 License
-This project is licensed under the ISC License.
+
